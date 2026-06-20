@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexGen — Future is Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #07071a;
+      --surface:  #0f0f2d;
+      --cyan:     #00f5d4;
+      --purple:   #9b5de5;
+      --pink:     #f72585;
+      --white:    #f0f0ff;
+      --muted:    #8888aa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── PARTICLES ── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: .6; }
+      90%  { opacity: .3; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5%;
+      background: rgba(7,7,26,.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,245,212,.08);
+      opacity: 0;
+      animation: fade-down .8s .2s forwards;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: .78rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      opacity: 0;
+      animation: fade-up .7s .6s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      line-height: 1.0;
+      font-weight: 800;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fade-up .9s .9s forwards;
+    }
+    .hero-title .line1 { display: block; color: var(--white); }
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 60%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 540px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fade-up .8s 1.2s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fade-up .8s 1.5s forwards;
+    }
+    .btn-primary {
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #07071a;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,245,212,.35);
+    }
+    .btn-ghost {
+      padding: .85rem 2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(0,245,212,.35);
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: .95rem;
+      background: transparent;
+      cursor: pointer;
+      transition: background .25s, transform .25s;
+      text-decoration: none;
+    }
+    .btn-ghost:hover {
+      background: rgba(0,245,212,.08);
+      transform: translateY(-3px);
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      opacity: 0;
+      animation: fade-up .6s 2s forwards;
+    }
+    .scroll-hint span { font-size: .7rem; letter-spacing: .15em; color: var(--muted); }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scroll-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50%       { opacity: .3; transform: scaleY(.6); }
+    }
+
+    /* ── STATS BAND ── */
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(0,245,212,.07);
+      border-top: 1px solid rgba(0,245,212,.07);
+      border-bottom: 1px solid rgba(0,245,212,.07);
+    }
+    .stat-item {
+      padding: 3rem 2rem;
+      text-align: center;
+      background: var(--bg);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s, transform .7s;
+    }
+    .stat-item.visible { opacity: 1; transform: none; }
+    .stat-item:nth-child(2) { transition-delay: .15s; }
+    .stat-item:nth-child(3) { transition-delay: .3s; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: .85rem; color: var(--muted); margin-top: .4rem; letter-spacing: .08em; }
+
+    /* ── FEATURES ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s, transform .7s;
+    }
+    .section-header.visible { opacity: 1; transform: none; }
+    .section-tag {
+      font-size: .75rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--purple);
+      display: block;
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(0,245,212,.06);
+      border-radius: 20px;
+      padding: 2.2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s, transform .7s, border-color .3s, box-shadow .3s;
+    }
+    .card.visible { opacity: 1; transform: none; }
+    .card:nth-child(2) { transition-delay: .12s; }
+    .card:nth-child(3) { transition-delay: .24s; }
+    .card:nth-child(4) { transition-delay: .36s; }
+    .card:hover {
+      border-color: rgba(0,245,212,.25);
+      box-shadow: 0 0 40px rgba(0,245,212,.06);
+    }
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+      animation: icon-bob 3s ease-in-out infinite;
+    }
+    .card:nth-child(2) .card-icon { animation-delay: .4s; }
+    .card:nth-child(3) .card-icon { animation-delay: .8s; }
+    .card:nth-child(4) .card-icon { animation-delay: 1.2s; }
+    @keyframes icon-bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-6px); }
+    }
+    .card h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; margin-bottom: .6rem; }
+    .card p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(0,245,212,.07);
+      border-bottom: 1px solid rgba(0,245,212,.07);
+      background: var(--surface);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .marquee-item span { color: var(--cyan); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      padding: 8rem 5%;
+      text-align: center;
+    }
+    .cta-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,93,229,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s, transform .8s;
+    }
+    .cta-title.visible { opacity: 1; transform: none; }
+    .cta-sub {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 1.05rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .8s .15s, transform .8s .15s;
+    }
+    .cta-sub.visible { opacity: 1; transform: none; }
+    .cta-btn-wrap {
+      margin-top: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .8s .3s, transform .8s .3s;
+    }
+    .cta-btn-wrap.visible { opacity: 1; transform: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 2rem 5%;
+      border-top: 1px solid rgba(0,245,212,.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer p { font-size: .8rem; color: var(--muted); }
+
+    /* ── SHARED KEYFRAMES ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── TYPEWRITER CURSOR ── */
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: .8em;
+      background: var(--cyan);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink .7s step-end infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ── HOW IT WORKS ── */
+    .how-bg {
+      background: var(--surface);
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+      overflow: hidden;
+    }
+    .how-bg::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(155,93,229,.1), transparent 70%);
+      pointer-events: none;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+      counter-reset: step;
+    }
+    .step {
+      position: relative;
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(155,93,229,.12);
+      background: rgba(15,15,45,.6);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s, transform .7s, border-color .3s;
+    }
+    .step.visible { opacity: 1; transform: none; }
+    .step:hover { border-color: rgba(155,93,229,.4); }
+    .step:nth-child(2) { transition-delay: .1s; }
+    .step:nth-child(3) { transition-delay: .2s; }
+    .step:nth-child(4) { transition-delay: .3s; }
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(0,245,212,.15), rgba(155,93,229,.15));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: .8rem;
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+      color: var(--white);
+    }
+    .step p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .step-connector {
+      display: none;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-section {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .testi-card {
+      background: var(--surface);
+      border: 1px solid rgba(0,245,212,.06);
+      border-radius: 20px;
+      padding: 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s, transform .7s, border-color .3s;
+      position: relative;
+    }
+    .testi-card.visible { opacity: 1; transform: none; }
+    .testi-card:hover { border-color: rgba(0,245,212,.2); }
+    .testi-card:nth-child(2) { transition-delay: .12s; }
+    .testi-card:nth-child(3) { transition-delay: .24s; }
+    .testi-card:nth-child(4) { transition-delay: .36s; }
+    .testi-card:nth-child(5) { transition-delay: .48s; }
+    .testi-card:nth-child(6) { transition-delay: .6s; }
+    .quote-mark {
+      font-size: 4rem;
+      line-height: .8;
+      color: var(--cyan);
+      opacity: .2;
+      font-family: Georgia, serif;
+      margin-bottom: .5rem;
+    }
+    .testi-text {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      flex-shrink: 0;
+    }
+    .testi-name { font-size: .9rem; font-weight: 600; color: var(--white); }
+    .testi-role { font-size: .78rem; color: var(--muted); }
+    .stars { color: #ffd166; font-size: .85rem; margin-bottom: .8rem; letter-spacing: 2px; }
+
+    /* ── PRICING ── */
+    .pricing-section {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+      background: var(--surface);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .price-card {
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(0,245,212,.08);
+      background: var(--bg);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s, transform .7s, border-color .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card.visible { opacity: 1; transform: none; }
+    .price-card:nth-child(2) { transition-delay: .15s; }
+    .price-card:nth-child(3) { transition-delay: .3s; }
+    .price-card.featured {
+      border-color: var(--cyan);
+      box-shadow: 0 0 60px rgba(0,245,212,.1);
+    }
+    .price-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: 1rem; right: 1rem;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      font-weight: 700;
+      color: #07071a;
+      background: var(--cyan);
+      padding: .25rem .7rem;
+      border-radius: 50px;
+    }
+    .price-card:hover { border-color: rgba(0,245,212,.3); box-shadow: 0 0 40px rgba(0,245,212,.07); }
+    .price-plan { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .price-amount {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: .8rem 0 .2rem;
+      color: var(--white);
+    }
+    .price-amount sup { font-size: 1.5rem; vertical-align: super; }
+    .price-amount sub { font-size: 1rem; color: var(--muted); font-family: 'Space Grotesk', sans-serif; font-weight: 400; }
+    .price-desc { font-size: .85rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .price-features { list-style: none; margin-bottom: 2rem; }
+    .price-features li {
+      font-size: .88rem;
+      color: var(--muted);
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+    }
+    .price-features li::before { content: '✓'; color: var(--cyan); font-weight: 700; flex-shrink: 0; }
+    .price-features li.na { opacity: .35; }
+    .price-features li.na::before { content: '×'; color: var(--muted); }
+    .btn-plan {
+      display: block;
+      width: 100%;
+      padding: .85rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+      border: none;
+    }
+    .btn-plan:hover { transform: translateY(-2px); }
+    .btn-plan.solid {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #07071a;
+    }
+    .btn-plan.solid:hover { box-shadow: 0 8px 30px rgba(0,245,212,.3); }
+    .btn-plan.outline {
+      border: 1px solid rgba(0,245,212,.3);
+      color: var(--cyan);
+      background: transparent;
+    }
+    .btn-plan.outline:hover { background: rgba(0,245,212,.06); }
+
+    /* ── FAQ ── */
+    .faq-section {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+    }
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(0,245,212,.08);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+    .faq-item.visible { opacity: 1; transform: none; }
+    .faq-item:nth-child(2) { transition-delay: .07s; }
+    .faq-item:nth-child(3) { transition-delay: .14s; }
+    .faq-item:nth-child(4) { transition-delay: .21s; }
+    .faq-item:nth-child(5) { transition-delay: .28s; }
+    .faq-item:nth-child(6) { transition-delay: .35s; }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      text-align: left;
+      padding: 1.5rem 0;
+      font-size: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-q:hover { color: var(--cyan); }
+    .faq-icon {
+      font-size: 1.3rem;
+      color: var(--cyan);
+      transition: transform .35s;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .4s;
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding-bottom: 1.5rem;
+    }
+
+    /* ── BRAND LOGOS ── */
+    .logos-section {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(0,245,212,.06);
+    }
+    .logos-label {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s, transform .6s;
+    }
+    .logos-label.visible { opacity: 1; transform: none; }
+    .logos-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+    .logo-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: rgba(255,255,255,.15);
+      letter-spacing: .04em;
+      transition: color .3s;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity .6s, transform .6s, color .3s;
+    }
+    .logo-badge.visible { opacity: 1; transform: none; }
+    .logo-badge:hover { color: rgba(255,255,255,.5); }
+    .logo-badge:nth-child(2) { transition-delay: .06s; }
+    .logo-badge:nth-child(3) { transition-delay: .12s; }
+    .logo-badge:nth-child(4) { transition-delay: .18s; }
+    .logo-badge:nth-child(5) { transition-delay: .24s; }
+    .logo-badge:nth-child(6) { transition-delay: .30s; }
+
+    /* ── FOOTER EXPANDED ── */
+    .footer-main {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding: 5rem 5% 3rem;
+      border-top: 1px solid rgba(0,245,212,.07);
+    }
+    .footer-brand p { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; max-width: 260px; }
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { font-size: .88rem; color: var(--muted); text-decoration: none; transition: color .3s; }
+    .footer-col ul li a:hover { color: var(--cyan); }
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.5rem 5%;
+      border-top: 1px solid rgba(0,245,212,.06);
+    }
+    .footer-bottom p { font-size: .78rem; color: var(--muted); }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,245,212,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      text-decoration: none;
+      color: var(--muted);
+      transition: border-color .3s, color .3s, transform .3s;
+    }
+    .social-links a:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+    @media (max-width: 600px) {
+      .stats { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1/-1; }
+    }
+    @media (max-width: 400px) {
+      .footer-main { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Particles -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">NexGen</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">✦ The Future Starts Here</p>
+  <h1 class="hero-title">
+    <span class="line1">Build Things</span>
+    <span class="line2" id="typewriter"></span>
+  </h1>
+  <p class="hero-sub">A platform that empowers creators, developers, and visionaries to craft next-generation digital experiences — faster than ever.</p>
+  <div class="hero-cta">
+    <a href="#features" class="btn-primary">Explore Now</a>
+    <a href="#cta" class="btn-ghost">Learn More</a>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="stats">
+  <div class="stat-item">
+    <div class="stat-num" data-target="98">0</div>
+    <div class="stat-label">% Uptime Guaranteed</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Projects Launched</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="12">0</div>
+    <div class="stat-label">Awards Won</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">Everything you need<br>to <em>ship faster</em></h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <h3>Blazing Performance</h3>
+      <p>Optimised pipelines that cut load times in half. Your users feel the speed from the very first interaction.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎨</span>
+      <h3>Pixel-Perfect Design</h3>
+      <p>Design tokens, component libraries, and motion presets — all tuned to create delightful experiences.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔒</span>
+      <h3>Enterprise Security</h3>
+      <p>End-to-end encryption, role-based access, and real-time threat detection baked into every layer.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <h3>Global CDN</h3>
+      <p>Deploy to 200+ edge locations worldwide. Sub-50ms latency for your users — wherever they are.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how">
+  <div class="section-header">
+    <span class="section-tag">The Process</span>
+    <h2 class="section-title">From idea to launch<br>in <em>four steps</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Define Your Vision</h3>
+      <p>Start by mapping out your goals, audience, and key features. Our onboarding wizard helps you structure a clear product roadmap from day one.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Design & Prototype</h3>
+      <p>Use our built-in design system and component library to prototype your UI at lightning speed — no external tools needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Build & Integrate</h3>
+      <p>Connect your favourite APIs, databases, and services in minutes. Our SDK handles authentication, routing, and state out of the box.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Deploy & Scale</h3>
+      <p>Push to production with a single command. Auto-scaling and global CDN ensure your app handles millions of users without breaking a sweat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND LOGOS -->
+<section class="logos-section">
+  <p class="logos-label">Trusted by teams at</p>
+  <div class="logos-row">
+    <span class="logo-badge">VERCEL</span>
+    <span class="logo-badge">STRIPE</span>
+    <span class="logo-badge">NOTION</span>
+    <span class="logo-badge">FIGMA</span>
+    <span class="logo-badge">LINEAR</span>
+    <span class="logo-badge">SUPABASE</span>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="section-header">
+    <span class="section-tag">What People Say</span>
+    <h2 class="section-title">Loved by <em>builders</em><br>worldwide</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">NexGen completely changed how our team ships. We went from a 3-week sprint to deploying a full feature in 4 days. The animation toolkit alone is worth it.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#00f5d4,#9b5de5);">A</div>
+        <div>
+          <div class="testi-name">Aisha Rahman</div>
+          <div class="testi-role">Lead Developer, Orbit Labs</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">The scroll-triggered animations and typewriter effects impressed our clients so much that they doubled our project budget. Genuinely a game-changer.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#f72585,#9b5de5);">M</div>
+        <div>
+          <div class="testi-name">Marco Bellini</div>
+          <div class="testi-role">Creative Director, Pulsar Studio</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">I built and launched my SaaS in 2 weeks using NexGen. The performance out of the box is incredible — 99.8% Lighthouse score on first deploy.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#4cc9f0,#00f5d4);">S</div>
+        <div>
+          <div class="testi-name">Sara Kim</div>
+          <div class="testi-role">Indie Maker & Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★☆</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">The global CDN and edge deployment features let us serve users across 40 countries with zero latency issues. Our bounce rate dropped by 35%.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#ffd166,#f72585);">D</div>
+        <div>
+          <div class="testi-name">David Osei</div>
+          <div class="testi-role">CTO, Meridian Tech</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">Best developer experience I've had in 12 years. The component system is so well thought out — everything just clicks into place naturally.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#9b5de5,#f72585);">L</div>
+        <div>
+          <div class="testi-name">Lena Fischer</div>
+          <div class="testi-role">Senior Engineer, Flux Systems</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="quote-mark">"</div>
+      <p class="testi-text">We migrated our entire frontend in a weekend. The documentation is crystal clear and the support team responds in under 2 hours. Exceptional.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#00f5d4,#ffd166);">R</div>
+        <div>
+          <div class="testi-name">Rajan Patel</div>
+          <div class="testi-role">Product Lead, Nova Commerce</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-header">
+    <span class="section-tag">Simple Pricing</span>
+    <h2 class="section-title">One plan for every<br><em>stage of growth</em></h2>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-plan">Starter</div>
+      <div class="price-amount"><sup>$</sup>0<sub>/mo</sub></div>
+      <div class="price-desc">Perfect for side projects and personal experiments.</div>
+      <ul class="price-features">
+        <li>3 Projects</li>
+        <li>5 GB Storage</li>
+        <li>Community Support</li>
+        <li>Basic Analytics</li>
+        <li class="na">Custom Domain</li>
+        <li class="na">Priority Support</li>
+      </ul>
+      <a href="#" class="btn-plan outline">Get Started Free</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-plan">Pro</div>
+      <div class="price-amount"><sup>$</sup>29<sub>/mo</sub></div>
+      <div class="price-desc">For professional developers shipping real products.</div>
+      <ul class="price-features">
+        <li>Unlimited Projects</li>
+        <li>100 GB Storage</li>
+        <li>Priority Support</li>
+        <li>Advanced Analytics</li>
+        <li>Custom Domain</li>
+        <li>Team Collaboration</li>
+      </ul>
+      <a href="#" class="btn-plan solid">Start Pro Trial</a>
+    </div>
+    <div class="price-card">
+      <div class="price-plan">Enterprise</div>
+      <div class="price-amount" style="font-size:2.5rem;">Custom</div>
+      <div class="price-desc">For large teams with advanced security and compliance needs.</div>
+      <ul class="price-features">
+        <li>Unlimited Everything</li>
+        <li>Dedicated Infrastructure</li>
+        <li>SLA Guarantee</li>
+        <li>SSO & SAML</li>
+        <li>Audit Logs</li>
+        <li>24/7 Dedicated Support</li>
+      </ul>
+      <a href="#" class="btn-plan outline">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <span class="section-tag">FAQ</span>
+    <h2 class="section-title">Questions we<br>get <em>all the time</em></h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q">Do I need any prior experience to use NexGen? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Not at all. NexGen is designed for developers of all skill levels. Beginners will love the guided setup and templates, while experienced engineers can dive straight into advanced configurations and custom integrations.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can I use NexGen for commercial projects? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Absolutely. All paid plans include a commercial license. You can build, deploy, and sell products built on NexGen without any royalty or attribution requirements.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What frameworks does NexGen support? <span class="faq-icon">+</span></button>
+      <div class="faq-a">NexGen works seamlessly with Vanilla JS, React, Vue, Svelte, and Next.js. Our CLI detects your project type automatically and configures the right adapter for you.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How does the animation system work? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Our animation engine is built on pure CSS custom properties and a lightweight JS observer pattern — no heavy dependencies. You get scroll-triggered reveals, page-load sequences, hover micro-interactions, and timed delays all configurable via data attributes.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is there a free trial for the Pro plan? <span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes — every Pro plan comes with a 14-day free trial, no credit card required. You get full access to every Pro feature so you can evaluate NexGen on your real project before committing.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I cancel my subscription? <span class="faq-icon">+</span></button>
+      <div class="faq-a">You can cancel anytime from your account dashboard with a single click. There are no cancellation fees and no lock-in contracts. Your projects remain accessible until the end of your current billing period.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <h2 class="cta-title">Ready to build<br>something <span style="background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent">legendary?</span></h2>
+  <p class="cta-sub">Join thousands of teams already shipping on NexGen.</p>
+  <div class="cta-btn-wrap">
+    <a href="#" class="btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">Start for Free →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-main">
+  <div class="footer-brand">
+    <div class="logo" style="font-size:1.4rem;">NexGen</div>
+    <p>Building the future of web development — one pixel at a time. Made with HTML, CSS & JavaScript.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Product</h4>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#">Changelog</a></li>
+      <li><a href="#">Roadmap</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Resources</h4>
+    <ul>
+      <li><a href="#">Documentation</a></li>
+      <li><a href="#">API Reference</a></li>
+      <li><a href="#">Templates</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Community</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+</div>
+<div class="footer-bottom">
+  <p>© 2026 NexGen. All rights reserved. Built with HTML · CSS · JavaScript</p>
+  <div class="social-links">
+    <a href="#">𝕏</a>
+    <a href="#">in</a>
+    <a href="#">gh</a>
+    <a href="#">yt</a>
+  </div>
+</div>
+
+<script>
+  /* ── PARTICLES ── */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, dots = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = ['#00f5d4','#9b5de5','#f72585','#4cc9f0'];
+  function makeDot() {
+    return {
+      x: Math.random() * W,
+      y: H + Math.random() * 50,
+      r: Math.random() * 2.5 + .5,
+      speed: Math.random() * .6 + .2,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      opacity: 0
+    };
+  }
+  for (let i = 0; i < 60; i++) {
+    const d = makeDot();
+    d.y = Math.random() * H;
+    dots.push(d);
+  }
+
+  function animParticles() {
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach((d, i) => {
+      d.y -= d.speed;
+      d.opacity = d.y < H * .1 ? d.y / (H * .1) : d.y > H * .9 ? (H - d.y) / (H * .1) : .55;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.color;
+      ctx.globalAlpha = Math.max(0, d.opacity);
+      ctx.fill();
+      if (d.y < -10) dots[i] = makeDot();
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animParticles);
+  }
+  animParticles();
+
+  /* ── TYPEWRITER ── */
+  const phrases = ['That Matters.', 'That Scales.', 'That Inspires.', 'For the Future.'];
+  let pi = 0, ci = 0, deleting = false;
+  const tw = document.getElementById('typewriter');
+
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      tw.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      tw.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 55 : 95);
+  }
+  // add cursor span
+  const cur = document.createElement('span');
+  cur.className = 'cursor';
+  tw.insertAdjacentElement('afterend', cur);
+  setTimeout(type, 1600);
+
+  /* ── MARQUEE CONTENT ── */
+  const items = ['HTML5','CSS3','JavaScript','Animation','WebGL','Accessibility','Performance','Responsive Design'];
+  const track = document.getElementById('marqueeTrack');
+  [...items, ...items].forEach(t => {
+    const el = document.createElement('span');
+    el.className = 'marquee-item';
+    el.innerHTML = `<span>✦</span> ${t}`;
+    track.appendChild(el);
+  });
+
+  /* ── INTERSECTION OBSERVER (scroll reveals) ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(
+    '.stat-item, .section-header, .card, .cta-title, .cta-sub, .cta-btn-wrap, ' +
+    '.step, .testi-card, .price-card, .faq-item, .logos-label, .logo-badge'
+  ).forEach(el => io.observe(el));
+
+  /* ── FAQ ACCORDION ── */
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  const counterIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      let start = 0;
+      const step = target / 60;
+      const tick = () => {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start) + (target === 98 ? '%' : '+');
+        if (start < target) requestAnimationFrame(tick);
+      };
+      tick();
+      counterIO.unobserve(el);
+    });
+  }, { threshold: .5 });
+
+  document.querySelectorAll('.stat-num').forEach(el => counterIO.observe(el));
+</script>
+</body>
+</html>
